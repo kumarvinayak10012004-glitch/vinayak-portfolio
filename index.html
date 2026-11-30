@@ -1,0 +1,734 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050812">
+<title>Vinayak Kumar | Cyber Data Lab</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#050812;
+  --panel:rgba(13,22,40,.78);
+  --green:#43ffc5;
+  --blue:#42a5ff;
+  --purple:#bd73ff;
+  --text:#edf6ff;
+  --muted:#91a4bd;
+  --border:rgba(90,190,255,.19);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,Arial,sans-serif;
+  overflow-x:hidden;
+}
+a{text-decoration:none;color:inherit}
+button{font:inherit}
+::selection{background:var(--green);color:#061018}
+
+/* BACKGROUND */
+#matrix{
+  position:fixed;inset:0;width:100%;height:100%;
+  z-index:-3;opacity:.19;pointer-events:none;
+}
+.ambient{
+  position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+   radial-gradient(ellipse at 75% 20%,#183b6c42,transparent 42%),
+   radial-gradient(ellipse at 15% 75%,#0a80634a,transparent 40%),
+   radial-gradient(ellipse at 90% 90%,#641d9140,transparent 40%);
+}
+.grid-bg{
+  position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:
+   linear-gradient(#42a5ff09 1px,transparent 1px),
+   linear-gradient(90deg,#42a5ff09 1px,transparent 1px);
+  background-size:55px 55px;
+  mask-image:linear-gradient(to bottom,black,transparent 90%);
+}
+.container{width:min(1160px,91%);margin:auto}
+
+/* NAVBAR */
+nav{
+  position:sticky;top:0;z-index:100;
+  background:#050812d9;
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
+}
+.nav{
+  height:75px;display:flex;align-items:center;
+  justify-content:space-between;gap:15px;
+}
+.logo{
+  font-family:Orbitron,sans-serif;
+  font-size:20px;font-weight:800;
+  color:var(--green);
+}
+.logo span{color:var(--blue)}
+.navlinks{display:flex;gap:24px}
+.navlinks a{
+  color:#a9bbd0;font-size:12px;
+  letter-spacing:1px;transition:.3s;
+}
+.navlinks a:hover{color:var(--green);text-shadow:0 0 12px var(--green)}
+.status{font:11px "Share Tech Mono";color:var(--green)}
+.status i{
+  display:inline-block;width:7px;height:7px;
+  background:var(--green);border-radius:50%;
+  margin-right:6px;box-shadow:0 0 12px var(--green);
+  animation:blink 1.2s infinite;
+}
+@keyframes blink{50%{opacity:.25}}
+
+/* HERO */
+.hero{
+  min-height:650px;display:grid;
+  grid-template-columns:1.1fr .9fr;
+  align-items:center;gap:35px;padding:65px 0;
+}
+.eyebrow{
+  font:12px "Share Tech Mono";color:var(--green);
+  letter-spacing:3px;
+}
+.hero h1{
+  font-family:Orbitron,sans-serif;
+  font-size:clamp(39px,5.4vw,67px);
+  line-height:1.18;margin:22px 0;
+}
+.hero h1 span{
+  background:linear-gradient(100deg,var(--green),var(--blue),var(--purple));
+  -webkit-background-clip:text;background-clip:text;
+  color:transparent;
+  filter:drop-shadow(0 0 18px #43ffc53c);
+}
+.hero-description{
+  max-width:560px;color:var(--muted);
+  font-size:15px;line-height:1.9;
+}
+.hero-buttons{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:13px 20px;border-radius:5px;
+  font:12px Orbitron,sans-serif;letter-spacing:1px;
+  transition:.3s;border:1px solid var(--green);
+}
+.btn-primary{
+  background:var(--green);color:#03100d;
+  box-shadow:0 0 22px #43ffc52c;
+}
+.btn-outline{color:var(--green);background:#07121a}
+.btn:hover{transform:translateY(-4px);box-shadow:0 0 25px #43ffc55a}
+.hero-meta{
+  display:flex;gap:22px;flex-wrap:wrap;
+  margin-top:35px;font:11px "Share Tech Mono";color:var(--muted);
+}
+.hero-meta span{color:var(--green)}
+
+/* 3D SPHERE */
+.sphere-stage{
+  height:460px;position:relative;
+  display:grid;place-items:center;
+  perspective:1000px;
+}
+.orbital{
+  position:absolute;border:1px solid #43ffc54c;
+  border-radius:50%;width:350px;height:350px;
+  transform:rotateX(67deg) rotateZ(0deg);
+  animation:orbit 12s linear infinite;
+  box-shadow:0 0 22px #43ffc514,inset 0 0 20px #43ffc510;
+}
+.orbital.two{
+  width:380px;height:260px;
+  border-color:#bd73ff70;
+  transform:rotateY(65deg) rotateX(15deg);
+  animation:orbit2 10s linear infinite;
+}
+.orbital.three{
+  width:300px;height:390px;
+  border-color:#42a5ff69;
+  transform:rotateY(65deg) rotateZ(35deg);
+  animation:orbit3 15s linear infinite;
+}
+@keyframes orbit{to{transform:rotateX(67deg) rotateZ(360deg)}}
+@keyframes orbit2{to{transform:rotateY(65deg) rotateX(375deg)}}
+@keyframes orbit3{to{transform:rotateY(65deg) rotateZ(395deg)}}
+.sphere{
+  position:relative;width:210px;height:210px;
+  border-radius:50%;
+  background:
+    radial-gradient(circle at 35% 28%,#c1fff8 0%,#43ffc5 5%,#1689a4 18%,#142e6e 48%,#090b28 76%);
+  box-shadow:
+   0 0 25px #43ffc5a0,
+   0 0 70px #42a5ff6b,
+   inset -20px -20px 45px #000c,
+   inset 12px 12px 35px #9effff65;
+  animation:float 4s ease-in-out infinite;
+  overflow:hidden;
+}
+.sphere:before{
+  content:"";position:absolute;inset:0;border-radius:50%;
+  background:repeating-linear-gradient(
+    0deg,transparent 0 8px,#43ffc525 9px 10px
+  );
+  animation:scan 5s linear infinite;
+}
+.sphere:after{
+  content:"AI";position:absolute;inset:0;
+  display:grid;place-items:center;
+  font:800 46px Orbitron;color:#c5fff2;
+  text-shadow:0 0 18px var(--green),0 0 40px var(--blue);
+}
+@keyframes float{
+  0%,100%{transform:translateY(0) rotateY(0deg)}
+  50%{transform:translateY(-17px) rotateY(18deg)}
+}
+@keyframes scan{to{background-position:0 100px}}
+.orb-label{
+  position:absolute;bottom:15px;
+  color:var(--green);font:11px "Share Tech Mono";
+  letter-spacing:3px;
+}
+.orb-node{
+  position:absolute;width:9px;height:9px;
+  border-radius:50%;background:var(--green);
+  box-shadow:0 0 20px var(--green);
+}
+.node1{top:48px;left:20%}
+.node2{right:12%;top:120px;background:var(--purple);box-shadow:0 0 20px var(--purple)}
+.node3{bottom:75px;left:15%;background:var(--blue);box-shadow:0 0 20px var(--blue)}
+
+/* SECTION */
+section{padding:90px 0;scroll-margin-top:70px}
+.section-top{margin-bottom:35px}
+.section-id{font:11px "Share Tech Mono";color:var(--green);letter-spacing:3px}
+.section-title{
+  font:700 clamp(25px,4vw,37px) Orbitron;
+  margin-top:10px;
+}
+.section-title span{color:var(--green)}
+.section-sub{color:var(--muted);font-size:13px;margin-top:10px}
+.line{
+  height:1px;width:90px;
+  background:linear-gradient(90deg,var(--green),transparent);
+  margin-top:15px;
+}
+
+/* TERMINAL */
+.terminal{
+  background:#080e19eF;border:1px solid #43ffc545;
+  border-radius:9px;overflow:hidden;
+  box-shadow:0 0 35px #43ffc510;
+}
+.terminal-bar{
+  padding:12px 17px;background:#101d2c;
+  display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid var(--border);
+}
+.terminal-title{font:11px "Share Tech Mono";color:var(--green)}
+.terminal-lights{display:flex;gap:6px}
+.terminal-lights i{width:8px;height:8px;border-radius:50%;background:#ff626f}
+.terminal-lights i:nth-child(2){background:#ffc75b}
+.terminal-lights i:nth-child(3){background:#43ffc5}
+.terminal-body{
+  padding:24px;font:13px/2 "Share Tech Mono";
+  color:#b5c8df;min-height:180px;
+}
+.cmd{color:var(--green)}
+.cursor{animation:blink .8s infinite;color:var(--green)}
+.terminal-foot{padding:10px 20px;border-top:1px solid var(--border);font:10px "Share Tech Mono";color:var(--muted)}
+
+/* GLASS CARDS */
+.glass{
+  background:linear-gradient(135deg,#102038c9,#0b1324e8);
+  border:1px solid var(--border);
+  border-radius:12px;
+  backdrop-filter:blur(12px);
+  transition:border-color .3s,box-shadow .3s;
+  transform-style:preserve-3d;
+}
+.glass:hover{
+  border-color:#43ffc58a;
+  box-shadow:0 12px 40px #43ffc514,0 0 15px #42a5ff16;
+}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.about-card{padding:28px}
+.about-card h3{
+  font:600 16px Orbitron;color:var(--green);margin-bottom:15px;
+}
+.about-card p{color:var(--muted);font-size:13px;line-height:2}
+.data-label{font:10px "Share Tech Mono";color:var(--blue);margin-bottom:9px}
+
+/* SKILLS */
+.skill-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.skill{
+  padding:19px 15px;text-align:center;
+  background:#101b2d;border:1px solid var(--border);
+  border-radius:9px;transition:.3s;
+}
+.skill:hover{transform:translateY(-5px);border-color:var(--green);background:#102d30}
+.skill-icon{font-size:24px;color:var(--green);margin-bottom:8px}
+.skill strong{display:block;font-size:12px}
+.skill small{font-size:10px;color:var(--muted)}
+
+/* PROJECTS */
+.project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:19px}
+.project{
+  padding:23px;min-height:265px;
+  display:flex;flex-direction:column;
+}
+.project-top{display:flex;justify-content:space-between;align-items:center}
+.project-num{font:11px "Share Tech Mono";color:var(--green)}
+.project-icon{
+  font-size:24px;filter:drop-shadow(0 0 8px #43ffc55c);
+}
+.project h3{font:600 16px Orbitron;margin:17px 0 10px}
+.project p{font-size:12px;color:var(--muted);line-height:1.9;flex:1}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:17px 0}
+.tag{
+  border:1px solid #2d4965;color:#8bded1;
+  padding:4px 7px;font:9px "Share Tech Mono";
+  border-radius:3px;
+}
+.project-link{
+  font:10px Orbitron;color:var(--green);
+  border-top:1px solid var(--border);
+  padding-top:14px;display:inline-block;
+}
+.project-link:hover{color:white}
+
+/* METRICS */
+.metric-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.metric{padding:22px;text-align:center}
+.metric strong{
+  display:block;font:700 31px Orbitron;
+  color:var(--green);text-shadow:0 0 15px #43ffc53d;
+}
+.metric span{font:10px "Share Tech Mono";color:var(--muted)}
+
+/* TIMELINE */
+.timeline-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.timeline-card{padding:25px}
+.timeline-card h3{font:15px Orbitron;color:var(--green);margin-bottom:22px}
+.timeline-item{
+  border-left:1px solid #43ffc55c;
+  padding:0 0 20px 17px;position:relative;
+}
+.timeline-item:before{
+  content:"";position:absolute;left:-4px;top:6px;
+  width:7px;height:7px;background:var(--green);border-radius:50%;
+  box-shadow:0 0 10px var(--green);
+}
+.timeline-item strong{font-size:13px;display:block}
+.timeline-item small{font:10px "Share Tech Mono";color:var(--blue)}
+.timeline-item p{font-size:12px;color:var(--muted)}
+
+/* CONTACT */
+.contact-panel{
+  padding:40px;text-align:center;
+  background:linear-gradient(135deg,#0e2730,#10162c,#211331);
+  border:1px solid #43ffc54d;border-radius:14px;
+  box-shadow:0 0 45px #43ffc50b;
+}
+.contact-panel h2{font:700 27px Orbitron;margin:12px 0}
+.contact-panel p{color:var(--muted);font-size:13px}
+.contact-email{color:var(--green);font:13px "Share Tech Mono";margin:20px 0;display:block}
+.contact-buttons{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+footer{
+  border-top:1px solid var(--border);padding:25px;
+  text-align:center;color:var(--muted);
+  font:10px "Share Tech Mono";
+}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+@media(max-width:850px){
+ .hero{grid-template-columns:1fr;text-align:center}
+ .hero-description{margin:auto}
+ .hero-buttons,.hero-meta{justify-content:center}
+ .sphere-stage{height:420px}
+ .project-grid{grid-template-columns:repeat(2,1fr)}
+ .skill-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:560px){
+ .nav{height:auto;padding:16px 0;flex-wrap:wrap}
+ .navlinks{width:100%;gap:13px;flex-wrap:wrap}
+ .navlinks a{font-size:10px}
+ .status{font-size:9px}
+ .hero{padding:55px 0}
+ .hero h1{font-size:39px}
+ .sphere-stage{height:340px;transform:scale(.85)}
+ .project-grid,.about-grid,.timeline-grid{grid-template-columns:1fr}
+ .skill-grid{grid-template-columns:repeat(2,1fr)}
+ .metric-grid{grid-template-columns:1fr}
+ section{padding:65px 0}
+ .contact-panel{padding:25px 15px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+ .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="matrix"></canvas>
+<div class="ambient"></div>
+<div class="grid-bg"></div>
+
+<nav>
+ <div class="container nav">
+  <a href="#home" class="logo">VINAYAK<span>.OS</span></a>
+  <div class="navlinks">
+   <a href="#home">HOME</a>
+   <a href="#about">ABOUT</a>
+   <a href="#skills">SKILLS</a>
+   <a href="#projects">PROJECTS</a>
+   <a href="#experience">EXPERIENCE</a>
+   <a href="#contact">CONTACT</a>
+  </div>
+  <div class="status"><i></i>SYSTEM ONLINE</div>
+ </div>
+</nav>
+
+<header class="container hero" id="home">
+
+ <div>
+  <div class="eyebrow">[ INITIALIZING DATA SCIENCE PORTFOLIO ]</div>
+
+  <h1>HELLO,<br> I'M <span>VINAYAK<br>KUMAR</span></h1>
+
+  <p class="hero-description">
+   Mathematics Graduate | Aspiring Data Science Professional.
+   Exploring Machine Learning, Deep Learning and AI to transform
+   complex data into meaningful insights.
+  </p>
+
+  <div class="hero-buttons">
+   <a href="#projects" class="btn btn-primary">EXPLORE PROJECTS ↗</a>
+   <a href="#contact" class="btn btn-outline">CONNECT WITH ME</a>
+  </div>
+
+  <div class="hero-meta">
+   <div><span>01</span> PYTHON</div>
+   <div><span>02</span> MACHINE LEARNING</div>
+   <div><span>03</span> DEEP LEARNING</div>
+  </div>
+ </div>
+
+ <div class="sphere-stage" id="sphereStage">
+  <div class="orbital"></div>
+  <div class="orbital two"></div>
+  <div class="orbital three"></div>
+  <div class="orb-node node1"></div>
+  <div class="orb-node node2"></div>
+  <div class="orb-node node3"></div>
+  <div class="sphere"></div>
+  <div class="orb-label">ARTIFICIAL INTELLIGENCE CORE</div>
+ </div>
+
+</header>
+
+<div class="container metric-grid reveal">
+ <div class="glass metric">
+  <strong>06</strong>
+  <span>FEATURED PROJECTS</span>
+ </div>
+ <div class="glass metric">
+  <strong>38</strong>
+  <span>PLANT DISEASE CLASSES</span>
+ </div>
+ <div class="glass metric">
+  <strong>95.86%</strong>
+  <span>MODEL VALIDATION ACCURACY</span>
+ </div>
+</div>
+
+<section id="about" class="container reveal">
+ <div class="section-top">
+  <div class="section-id">01 / INTRODUCTION</div>
+  <h2 class="section-title">ABOUT <span>ME</span></h2>
+  <p class="section-sub">Understanding the person behind the data.</p>
+  <div class="line"></div>
+ </div>
+
+ <div class="about-grid">
+  <div class="glass about-card">
+   <div class="data-label">IDENTITY_MODULE.exe</div>
+   <h3>WHO AM I?</h3>
+   <p>
+    I am a B.Sc. (Hons.) Mathematics graduate with a strong
+    interest in Data Science, Machine Learning and Artificial
+    Intelligence. I have developed practical projects involving
+    predictive modelling, deep learning, data analytics and
+    interactive applications.
+   </p>
+   <br>
+   <p>
+    I enjoy solving problems through data and continuously
+    strengthening my Python and SQL knowledge.
+   </p>
+  </div>
+
+  <div class="terminal">
+   <div class="terminal-bar">
+    <div class="terminal-title">root@vinayak:~/profile</div>
+    <div class="terminal-lights"><i></i><i></i><i></i></div>
+   </div>
+   <div class="terminal-body" id="terminalOutput">
+    <div><span class="cmd">$</span> whoami</div>
+    <div>Vinayak Kumar</div>
+    <div><span class="cmd">$</span> education --show</div>
+    <div>B.Sc. (Hons.) Mathematics</div>
+    <div><span class="cmd">$</span> interests --list</div>
+    <div>Machine Learning / AI / Data Science</div>
+    <div><span class="cmd">$</span> <span class="cursor">_</span></div>
+   </div>
+   <div class="terminal-foot">CONNECTION: LOCAL PROFILE // STATUS: ACTIVE</div>
+  </div>
+ </div>
+</section>
+
+<section id="skills" class="container reveal">
+ <div class="section-top">
+  <div class="section-id">02 / TECHNOLOGY STACK</div>
+  <h2 class="section-title">MY <span>SKILLS</span></h2>
+  <p class="section-sub">Tools and technologies in my learning journey.</p>
+  <div class="line"></div>
+ </div>
+
+ <div class="skill-grid">
+  <div class="skill"><div class="skill-icon">⌘</div><strong>Python</strong><small>Currently Learning</small></div>
+  <div class="skill"><div class="skill-icon">▤</div><strong>SQL</strong><small>Currently Learning</small></div>
+  <div class="skill"><div class="skill-icon">▦</div><strong>Advanced Excel</strong><small>Data Handling</small></div>
+  <div class="skill"><div class="skill-icon">◈</div><strong>Machine Learning</strong><small>Predictive Models</small></div>
+  <div class="skill"><div class="skill-icon">◉</div><strong>Deep Learning</strong><small>Neural Networks</small></div>
+  <div class="skill"><div class="skill-icon">✳</div><strong>TensorFlow</strong><small>Deep Learning</small></div>
+  <div class="skill"><div class="skill-icon">✧</div><strong>PyTorch</strong><small>Neural Networks</small></div>
+  <div class="skill"><div class="skill-icon">▥</div><strong>Pandas</strong><small>Data Analysis</small></div>
+  <div class="skill"><div class="skill-icon">∑</div><strong>NumPy</strong><small>Numerical Computing</small></div>
+  <div class="skill"><div class="skill-icon">◫</div><strong>Scikit-learn</strong><small>ML Algorithms</small></div>
+  <div class="skill"><div class="skill-icon">▣</div><strong>Streamlit</strong><small>Web Applications</small></div>
+  <div class="skill"><div class="skill-icon">⌘</div><strong>Git & GitHub</strong><small>Version Control</small></div>
+ </div>
+</section>
+
+<section id="projects" class="container reveal">
+ <div class="section-top">
+  <div class="section-id">03 / PROJECT DATABASE</div>
+  <h2 class="section-title">FEATURED <span>PROJECTS</span></h2>
+  <p class="section-sub">Real-world projects built with data, code and curiosity.</p>
+  <div class="line"></div>
+ </div>
+
+ <div class="project-grid">
+
+  <article class="glass project tilt">
+   <div class="project-top"><span class="project-num">PROJECT_001</span><span class="project-icon">🌿</span></div>
+   <h3>Plant Disease Detection</h3>
+   <p>Deep learning application using EfficientNetB0 to identify plant diseases across 38 classes, with 95.86% validation accuracy and a Streamlit interface.</p>
+   <div class="tags"><span class="tag">PYTHON</span><span class="tag">TENSORFLOW</span><span class="tag">EFFICIENTNETB0</span><span class="tag">STREAMLIT</span></div>
+   <a class="project-link" target="_blank" rel="noopener" href="https://github.com/kumarvinayak10012004-glitch/plant-disease-detection">ACCESS REPOSITORY ↗</a>
+  </article>
+
+  <article class="glass project tilt">
+   <div class="project-top"><span class="project-num">PROJECT_002</span><span class="project-icon">💠</span></div>
+   <h3>SmartPremium</h3>
+   <p>Insurance premium prediction using regression algorithms. Evaluated Linear Regression, Decision Tree, Random Forest and XGBoost.</p>
+   <div class="tags"><span class="tag">PYTHON</span><span class="tag">XGBOOST</span><span class="tag">REGRESSION</span><span class="tag">ML</span></div>
+   <a class="project-link" target="_blank" rel="noopener" href="https://github.com/kumarvinayak10012004-glitch/SmartPremium_backup">ACCESS REPOSITORY ↗</a>
+  </article>
+
+  <article class="glass project tilt">
+   <div class="project-top"><span class="project-num">PROJECT_003</span><span class="project-icon">📊</span></div>
+   <h3>Customer Conversion Analysis</h3>
+   <p>Online shopping clickstream analysis using classification, regression and clustering, with an interactive prediction application.</p>
+   <div class="tags"><span class="tag">PANDAS</span><span class="tag">CLASSIFICATION</span><span class="tag">CLUSTERING</span><span class="tag">STREAMLIT</span></div>
+   <a class="project-link" target="_blank" rel="noopener" href="https://github.com/kumarvinayak10012004-glitch/CustomerConversionAnalysis">ACCESS REPOSITORY ↗</a>
+  </article>
+
+  <article class="glass project tilt">
+   <div class="project-top"><span class="project-num">PROJECT_004</span><span class="project-icon">🧠</span></div>
+   <h3>Mental Health Survey</h3>
+   <p>Depression prediction using survey data and a PyTorch-based multilayer neural network.</p>
+   <div class="tags"><span class="tag">PYTORCH</span><span class="tag">NEURAL NETWORK</span><span class="tag">CLASSIFICATION</span></div>
+   <a class="project-link" target="_blank" rel="noopener" href="https://github.com/kumarvinayak10012004-glitch">GITHUB PROFILE ↗</a>
+  </article>
+
+  <article class="glass project tilt">
+   <div class="project-top"><span class="project-num">PROJECT_005</span><span class="project-icon">🏏</span></div>
+   <h3>Cricsheet Match Analysis</h3>
+   <p>Cricket data analysis project exploring approximately 1.7 million ball-by-ball records.</p>
+   <div class="tags"><span class="tag">PYTHON</span><span class="tag">DATA ANALYSIS</span><span class="tag">CRICKET</span></div>
+   <a class="project-link" target="_blank" rel="noopener" href="https://github.com/kumarvinayak10012004-glitch">GITHUB PROFILE ↗</a>
+  </article>
+
+  <article class="glass project tilt">
+   <div class="project-top"><span class="project-num">PROJECT_006</span><span class="project-icon">🎓</span></div>
+   <h3>Placement Eligibility App</h3>
+   <p>Interactive student placement eligibility application developed using Streamlit, SQL and Faker.</p>
+   <div class="tags"><span class="tag">PYTHON</span><span class="tag">SQL</span><span class="tag">STREAMLIT</span><span class="tag">FAKER</span></div>
+   <a class="project-link" target="_blank" rel="noopener" href="https://github.com/kumarvinayak10012004-glitch">GITHUB PROFILE ↗</a>
+  </article>
+
+ </div>
+</section>
+
+<section id="experience" class="container reveal">
+ <div class="section-top">
+  <div class="section-id">04 / BACKGROUND DATABASE</div>
+  <h2 class="section-title">EDUCATION & <span>EXPERIENCE</span></h2>
+  <div class="line"></div>
+ </div>
+
+ <div class="timeline-grid">
+  <div class="glass timeline-card">
+   <h3>ACADEMIC RECORD</h3>
+   <div class="timeline-item">
+    <small>GRADUATION</small>
+    <strong>B.Sc. (Hons.) Mathematics</strong>
+    <p>S.N. Sinha College, Warisaliganj, Nawada, Bihar</p>
+   </div>
+   <div class="timeline-item">
+    <small>CLASS 12</small>
+    <strong>Senior Secondary – Government School</strong>
+   </div>
+   <div class="timeline-item">
+    <small>CLASS 10</small>
+    <strong>Secondary – Government School</strong>
+   </div>
+  </div>
+
+  <div class="glass timeline-card">
+   <h3>WORK EXPERIENCE</h3>
+   <div class="timeline-item">
+    <small>PROFESSIONAL EXPERIENCE</small>
+    <strong>Survey Analyst</strong>
+    <p>Global Matrix Survey</p>
+   </div>
+   <div class="timeline-item">
+    <small>PREVIOUS EXPERIENCE</small>
+    <strong>Customer Representative Officer</strong>
+    <p>Babyhug</p>
+   </div>
+   <div class="timeline-item">
+    <strong>Store Assistant</strong>
+    <p>24 Seven</p>
+   </div>
+   <div class="timeline-item">
+    <strong>Retail Stock Boy</strong>
+    <p>Pelle Albero</p>
+   </div>
+   <div class="timeline-item">
+    <strong>Pharmacist</strong>
+    <p>Additional work experience</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="contact" class="container reveal">
+ <div class="contact-panel">
+  <div class="section-id">05 / ESTABLISH CONNECTION</div>
+  <h2>LET'S BUILD SOMETHING <span style="color:var(--green)">INTELLIGENT.</span></h2>
+  <p>Open to opportunities in Data Science, Data Analytics and Machine Learning.</p>
+  <a class="contact-email" href="mailto:kumarvinayak10012004@gmail.com">kumarvinayak10012004@gmail.com</a>
+  <div class="contact-buttons">
+   <a class="btn btn-primary" href="mailto:kumarvinayak10012004@gmail.com">SEND EMAIL ↗</a>
+   <a class="btn btn-outline" target="_blank" rel="noopener" href="https://www.linkedin.com/in/vinayak-kumar-561757377/">LINKEDIN ↗</a>
+   <a class="btn btn-outline" target="_blank" rel="noopener" href="https://github.com/kumarvinayak10012004-glitch">GITHUB ↗</a>
+  </div>
+ </div>
+</section>
+
+<footer>
+ VINAYAK.OS // DATA SCIENCE PORTFOLIO // © 2026
+ <br><br>DESIGNED WITH CURIOSITY • POWERED BY DATA
+</footer>
+
+<script>
+// MATRIX RAIN BACKGROUND
+const canvas=document.getElementById("matrix");
+const ctx=canvas.getContext("2d");
+const chars="01アイウエオカキクケコサシスセソDATA";
+let drops=[];
+let fontSize=15;
+let columns=0;
+
+function resizeMatrix(){
+ canvas.width=window.innerWidth;
+ canvas.height=window.innerHeight;
+ columns=Math.ceil(canvas.width/fontSize);
+ drops=Array.from({length:columns},()=>Math.random()*-100);
+}
+function drawMatrix(){
+ ctx.fillStyle="rgba(5,8,18,0.085)";
+ ctx.fillRect(0,0,canvas.width,canvas.height);
+ ctx.font=fontSize+"px monospace";
+ for(let i=0;i<drops.length;i++){
+  const char=chars[Math.floor(Math.random()*chars.length)];
+  ctx.fillStyle=Math.random()>.97?"#8f6dff":"#43ffc5";
+  ctx.fillText(char,i*fontSize,drops[i]*fontSize);
+  if(drops[i]*fontSize>canvas.height && Math.random()>.975) drops[i]=0;
+  drops[i]+=.55;
+ }
+ requestAnimationFrame(drawMatrix);
+}
+resizeMatrix();
+drawMatrix();
+window.addEventListener("resize",resizeMatrix);
+
+// REVEAL SECTIONS ON SCROLL
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   entry.target.classList.add("visible");
+   observer.unobserve(entry.target);
+  }
+ });
+},{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+
+// INTERACTIVE 3D PROJECT TILT
+const finePointer=window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+if(finePointer && !window.matchMedia("(prefers-reduced-motion:reduce)").matches){
+ document.querySelectorAll(".tilt").forEach(card=>{
+  card.addEventListener("mousemove",e=>{
+   const r=card.getBoundingClientRect();
+   const x=(e.clientX-r.left)/r.width;
+   const y=(e.clientY-r.top)/r.height;
+   card.style.transform=`perspective(800px) rotateX(${(0.5-y)*9}deg) rotateY(${(x-0.5)*9}deg) translateY(-5px)`;
+  });
+  card.addEventListener("mouseleave",()=>{
+   card.style.transform="";
+  });
+ });
+}
+
+// SPHERE MOUSE PARALLAX
+const stage=document.getElementById("sphereStage");
+const orb=stage.querySelector(".sphere");
+if(finePointer){
+ stage.addEventListener("mousemove",e=>{
+  const r=stage.getBoundingClientRect();
+  const x=(e.clientX-r.left)/r.width-.5;
+  const y=(e.clientY-r.top)/r.height-.5;
+  orb.style.marginLeft=(x*20)+"px";
+  orb.style.marginTop=(y*20)+"px";
+ });
+ stage.addEventListener("mouseleave",()=>{
+  orb.style.margin="";
+ });
+}
+</script>
+</body>
+</html>
